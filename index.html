@@ -123,7 +123,7 @@
   .tile .val { font-family: Fraunces, serif; font-size: 50px; font-weight: 500; line-height: 1; margin-top: 18px; }
   .tile .val small { font-family: Inter; font-size: 15px; font-weight: 500; color: var(--soft); margin-left: 4px; }
   .tile .word { position: absolute; right: 22px; bottom: 26px; background: rgba(255, 255, 255, 0.8); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-  .t1 { background: #fde4dc; } .t2 { background: #dcf3f0; } .t3 { background: #e3f3df; }
+  .t1 { background: #fde4dc; grid-column: span 2; } .t2 { background: #dcf3f0; } .t3 { background: #e3f3df; }
   .t4 { background: #e6e4fb; } .t5 { background: #fdeadc; } .t6 { background: #f1f8d2; }
   .t7 { background: linear-gradient(120deg, #dcebfb, #e9f6e3); grid-column: 1 / -1; min-height: 170px; }
   .t7 p { max-width: 520px; }
@@ -447,8 +447,7 @@
       <div class="eyebrow">ELVÉRA ONE · Smart health ring</div>
       <h1>A health ring you can understand. <em>A little more peace of mind, from far away.</em></h1>
       <p class="tag-line">Heart rate, sleep and activity, explained in plain, kind words. For every age, and for family near or far.</p>
-      <div class="price"><span id="priceNow">$195</span><span class="badge">Introductory price</span></div>
-      <p class="regular">Regular price $248 starting February 15, 2027</p>
+      <div class="price"><span id="priceNow">$195</span></div>
       <div class="opt">How many rings?</div>
       <div class="plans" id="plans">
         <button class="on" data-n="1"><b>Just me</b><span class="pp" id="p1">$195</span><small>1 ring</small></button>
@@ -482,7 +481,6 @@
   <div class="wrap">
     <div class="strip">
       <div><span>❤️</span>Heart rate, day and night</div>
-      <div><span>💧</span>Blood oxygen</div>
       <div><span>🌙</span>Sleep</div>
       <div><span>🍃</span>Stress &amp; HRV</div>
       <div><span>🫁</span>Cardio fitness</div>
@@ -584,7 +582,6 @@
     </div>
     <div class="tiles">
       <div class="tile t1"><div><h3><span>❤️</span>Heart rate</h3><p>Your phone can send a gentle note when it is far from your usual while you rest.</p></div><div class="val">63<small>bpm</small></div><span class="word">Steady</span></div>
-      <div class="tile t2"><div><h3><span>💧</span>Blood oxygen</h3><p>Estimated while you sleep, compared with your own usual.</p></div><div class="val">97<small>%</small></div><span class="word">Usual</span></div>
       <div class="tile t3"><div><h3><span>🍃</span>Stress &amp; HRV</h3><p>See how today compares with your own usual.</p></div><div class="val">44<small>ms</small></div><span class="word">Relaxed</span></div>
       <div class="tile t4"><div><h3><span>🌙</span>Sleep</h3><p>Deep, light and dream sleep, in words that make sense.</p></div><div class="val">7h 20<small>min</small></div><span class="word">Good</span></div>
       <div class="tile t5"><div><h3><span>🌡️</span>Temperature</h3><p>Small nightly changes compared with your own baseline.</p></div><div class="val">−0.2<small>°F</small></div><span class="word">Usual</span></div>
@@ -828,7 +825,7 @@
 <script src="i18n.js?v=1125b"></script>
 <script>
   // ===== settings you can change =====
-  var PRICE = 195;                       // introductory price (USD). The regular price of $248 from February 15, 2027 is a promise in the text: change PRICE that day
+  var PRICE = 195;                       // price (USD); no launch or future price is shown on the page
   var FAMILY2 = 358, FAMILY3 = 510;      // family prices for 2 rings and 3 rings (USD); 4+ rings keep the 3-ring price per ring
   // shipping (USD) by where the parcel goes; change freely
   var SHIP = {
