@@ -5,6 +5,7 @@
 window.ELV_I18N = {
   'zh-TW': {
     // 2026-12-09: life-reminder wording
+    "Sleep, steps, stress, mood and more. One tap puts your own records into a PDF to keep or share.": "睡眠、步數、壓力、心情都可以放進去。按一下做成 PDF，自己留著或傳給想給的人。",
     "ELVÉRA ONE · Smart ring": "ELVÉRA ONE · 智慧戒指",
     "A smart ring for everyday life.": "陪你過日子的智慧戒指，",
     "Sleep, steps and gentle reminders, in plain, kind words. For every age, and for family near or far.": "睡眠、步數和生活小提醒，用簡單溫暖的話告訴你。每個年紀都適合，家人在身邊或在遠方都適合。",
