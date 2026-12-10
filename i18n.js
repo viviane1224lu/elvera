@@ -7,7 +7,7 @@ window.ELV_I18N = {
     // 2026-12-09: life-reminder wording
     "Sleep, steps, stress, mood and more. One tap puts your own records into a PDF to keep or share.": "睡眠、步數、壓力、心情都可以放進去。按一下做成 PDF，自己留著或傳給想給的人。",
     "ELVÉRA ONE · Smart ring": "ELVÉRA ONE · 智慧戒指",
-    "A smart ring for everyday life.": "陪你過日子的智慧戒指，",
+    "A smart ring for everyday life.": "看得懂的生活戒指，",
     "Sleep, steps and gentle reminders, in plain, kind words. For every age, and for family near or far.": "睡眠、步數和生活小提醒，用簡單溫暖的話告訴你。每個年紀都適合，家人在身邊或在遠方都適合。",
     "Stress": "壓力",
     "AI helper": "AI 小幫手",
@@ -30,7 +30,7 @@ window.ELV_I18N = {
     "On your own phone. Some data leaves it only if you turn on family sharing or agree to use AI. Your name and age are stored on our server when you join a family group. See our Privacy policy.": "在你自己的手機裡。只有你打開家人分享或同意使用 AI 時，部分資料才會離開手機。加入家人群組時，你的名字和年齡會存在我們的伺服器。詳細請看隱私權政策。",
     "No. ELVÉRA gives everyday life reminders and is not intended to diagnose, treat, cure or prevent any disease. Always talk with your doctor about your health.": "不是。ELVÉRA 是日常生活提醒，不用來診斷、治療、治癒或預防任何疾病。身體的問題請找醫師。",
     "ELVÉRA gives everyday life reminders. It is not a medical device. Notes to you or your family are not medical alarms and may be late or missing.": "ELVÉRA 是日常生活提醒，不是醫療器材。給你或家人的提醒不是醫療警報，可能會晚到或收不到。",
-    "· A smart ring for everyday life.": "· 陪你過日子的智慧戒指。",
+    "· A smart ring for everyday life.": "· 看得懂的生活戒指。",
     "At every age,": "不管幾歲，",
     "by your side.": "都陪著你。",
     "Gentle everyday tips for different times of life, and an easy way to stay close to family.": "不同的時候，有不同的生活小提醒，也讓家人更靠近。",
