@@ -33,21 +33,20 @@
 <body>
 <header><div class="bar">
   <a class="logo" href="/">ELVÉRA</a>
-  <select id="lang" aria-label="Language"><option value="en">🌐 English</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="ja">日本語</option></select>
+  <select id="lang" aria-label="Language"><option value="en">🌐 English</option><option value="zh-TW">繁體中文</option></select>
 </div></header>
 <main>
 <div class="doc" data-lang="en">
 <h1>ELVÉRA Consumer Health Data Privacy Policy</h1>
-<p class="meta">Last updated: December 1, 2026</p>
+<p class="meta">Last updated: December 11, 2026</p>
 <h2>1. Health data we collect, and why</h2>
 <ul>
-<li>After you turn on family sharing: heart rate, blood oxygen, sleep time, steps, stress, and which numbers differ from your usual. Purpose: to show them to the family group you chose and to notify that group when something differs from your usual.</li>
+<li>After you turn on family sharing: sleep time, steps, stress, and which numbers differ from your usual. Purpose: to show them to the family group you chose and to notify that group when something differs from your usual.</li>
 <li>After you turn on telling family about medicine: the time of a reminder not marked as taken (never the medicine's name). Purpose: to notify your family.</li>
 <li>Family notes you choose to share with a group: the words you wrote. Purpose: so that group can read them. Deleted after about 30 days.</li>
-<li>When you press SOS: your current heart rate (if available) and location. Purpose: to notify your family.</li>
 <li>After you agree to use AI: your questions, age, a summary of ring numbers, mood and fatigue, and meal photos. Purpose: to create answers and recognize food.</li>
 </ul>
-<p>Other health records stay on your phone; we do not collect them.</p>
+<p>Other records stay on your phone; we do not collect them.</p>
 <h2>2. Where the data comes from</h2>
 <p>You, your ring and your phone.</p>
 <h2>3. Health data we share</h2>
@@ -63,22 +62,21 @@
 <ul>
 <li>Turn sharing off: the group's page in the app (Settings &gt; Family), or turn AI off in Help &amp; About.</li>
 <li>Delete: Settings &gt; Delete my data in the app.</li>
-<li>Any other request: email <a href="mailto:support@elveraring.com.">support@elveraring.com.</a> We reply within 45 days.</li>
+<li>Any other request: email <a href="mailto:support@elveraring.com">support@elveraring.com</a>. We reply within 45 days.</li>
 </ul>
 <p>If we decline your request, you can appeal by replying to us, and we will answer in writing within 45 days. If the appeal is not successful, Washington residents can contact the Attorney General: www.atg.wa.gov/file-complaint</p>
 </div>
 <div class="doc" data-lang="zh" hidden>
-<h1>ELVÉRA 健康資料說明</h1>
-<p class="meta">最後更新：2026 年 12 月 1 日</p>
+<h1>ELVÉRA 消費者健康資料隱私政策</h1>
+<p class="meta">最後更新：2026 年 12 月 11 日</p>
 <h2>1. 我們收集哪些健康資料、為什麼</h2>
 <ul>
-<li>你打開家人分享後：心率、血氧、睡眠時間、步數、壓力、哪些數字跟你平常不同。用途：讓你選的家人群組看到，並在跟平常不同時通知他們。</li>
+<li>你打開家人分享後：睡眠時間、步數、壓力、哪些數字跟你平常不同。用途：讓你選的家人群組看到，並在跟平常不同時通知他們。</li>
 <li>你打開吃藥通知家人後：哪個時間還沒按「吃了」（不含藥名）。用途：通知你的家人。</li>
 <li>你選擇分享到家人群組的留言：你自己寫的話。用途：讓那個群組的家人看到。約 30 天後刪除。</li>
-<li>你按 SOS 時：當下的心率（如果有）和位置。用途：通知你的家人。</li>
 <li>你同意使用 AI 後：你的問題、年齡、戒指數字的摘要、心情和疲勞、餐點照片。用途：產生回答、認食物。</li>
 </ul>
-<p>其他健康紀錄只存在你的手機裡，我們沒有收集。</p>
+<p>其他紀錄只存在你的手機裡，我們沒有收集。</p>
 <h2>2. 資料從哪裡來</h2>
 <p>你自己、你的戒指，和你的手機。</p>
 <h2>3. 我們分享哪些健康資料</h2>
@@ -168,7 +166,8 @@
 <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/t2cn.js"></script>
 <script>
   // Same language memory as the shop page (localStorage "elvera.lang"). 简体中文 is converted from 繁體中文.
-  var docs = { en: 'en', 'zh-TW': 'zh', 'zh-CN': 'zh', ja: 'ja', es: 'es' };
+  // 日本語 and Español hidden 2026-12-09 (texts kept below, not offered)
+  var docs = { en: 'en', 'zh-TW': 'zh', 'zh-CN': 'zh' };
   var zhHtml = null;
   function apply(l) {
     if (!docs[l]) l = 'en';
@@ -189,7 +188,7 @@
   var saved = null;
   try { saved = localStorage.getItem('elvera.lang'); } catch (e) {}
   var nl = (navigator.language || 'en').toLowerCase();
-  var guess = nl.indexOf('zh') === 0 ? (/cn|sg|hans/.test(nl) ? 'zh-CN' : 'zh-TW') : nl.indexOf('ja') === 0 ? 'ja' : nl.indexOf('es') === 0 ? 'es' : 'en';
+  var guess = nl.indexOf('zh') === 0 ? (/cn|sg|hans/.test(nl) ? 'zh-CN' : 'zh-TW') : 'en';
   apply(saved || guess);
   document.getElementById('lang').onchange = function () { apply(this.value); };
 </script>

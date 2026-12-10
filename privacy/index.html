@@ -33,119 +33,111 @@
 <body>
 <header><div class="bar">
   <a class="logo" href="/">ELVÉRA</a>
-  <select id="lang" aria-label="Language"><option value="en">🌐 English</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="ja">日本語</option></select>
+  <select id="lang" aria-label="Language"><option value="en">🌐 English</option><option value="zh-TW">繁體中文</option></select>
 </div></header>
 <main>
 <div class="doc" data-lang="en">
 <h1>ELVÉRA Privacy Policy</h1>
-<p class="meta">Last updated: December 1, 2026</p>
+<p class="meta">Last updated: December 11, 2026</p>
 <p>ELVÉRA respects your privacy. This page explains what data the ELVÉRA app uses, where it is stored, when it leaves your phone, and how you can delete it.</p>
 <h2>1. Data stored on your phone</h2>
-<p>Heart rate, blood oxygen, HRV, sleep, steps and temperature from the ring, and the blood pressure, blood sugar, moods, journal, meals, medicine records, period and pregnancy dates and photos you add, are stored on your phone and are not uploaded to our servers (except as described in sections 2, 3, 4 and 5).</p>
+<p>Sleep, steps and stress recorded by the ring, and the moods, journal, meals, medicine records, period and pregnancy dates and photos you add, are stored on your phone and are not uploaded to our servers (except as described in sections 2, 3 and 4).</p>
 <h2>2. AI features (Google Gemini)</h2>
 <ul>
-<li>AI Coach: when you ask a question, the app sends the following to Google's Gemini AI service to create an answer: your question, up to 10 recent messages, your age, a summary of that day's ring numbers (heart rate, blood oxygen, HRV, stress, sleep, steps, temperature), and the mood and fatigue you most recently recorded. The app does not add your name, but anything you type in the chat is sent. Chat history is kept on your phone, and the app clears messages older than 7 days.</li>
+<li>AI Helper: when you ask a question, the app sends the following to Google's Gemini AI service to create an answer: your question, up to 10 recent messages, your age, a summary of that day's ring numbers (stress, sleep, steps), and the mood and fatigue you most recently recorded. The app does not add your name, but anything you type in the chat is sent. Chat history is kept on your phone, and the app clears messages older than 7 days.</li>
 <li>Meal photos: when you log a meal with a photo, the photo is sent to Google's Gemini AI service to recognize the food. Our server does not store the photo.</li>
 </ul>
 <p>The app does not automatically send data read from Apple Health or Google Health to AI services. Content sent to Google is handled under Google's terms. From version 1.0.8 the app asks for your permission before using AI, and you can turn it off any time in Help &amp; About.</p>
 <h2>3. Device record and family groups</h2>
 <ul>
 <li>Device record: our cloud database (Supabase) keeps a device record with the name you entered, your age (if you set it), the app language and a push notification token (if you allow notifications). Up to version 1.0.7 it is created when you open the app; from 1.0.8 only when you create or join a family group. Nobody else can see it unless you join a group.</li>
-<li>After you join a family group: members of that group can see your name and age. Health sharing, location sharing and alerts all start off (groups joined before November 25, 2026 keep your earlier settings). Only after you turn them on do we store the following on our server so that group can see it: heart rate, blood oxygen, sleep time, steps, stress, which numbers differ from your usual, and the alerts sent to family. Temperature is not shared with family. If you turn on location sharing, your location is stored and also updated while the app is in the background; if set up, a home location and safe zone are stored too.</li>
+<li>After you join a family group: members of that group can see your name and age. Sharing your day, location sharing and alerts all start off (groups joined before November 25, 2026 keep your earlier settings). Only after you turn them on do we store the following on our server so that group can see it: sleep time, steps, stress, which numbers differ from your usual, and the alerts sent to family. If you turn on location sharing, your location is stored and also updated while the app is in the background; if set up, a home location and safe zone are stored too.</li>
 <li>Medicine reminders: "tell family" starts off (if you used it before, your setting is kept). If you turn it on and do not mark a medicine as taken in time, only the time is sent to family members who can receive alerts. The name of the medicine is not sent.</li>
 <li>Family notes: words you write and choose to share with one of your family groups are stored on our server, visible only to that group, and deleted automatically after about 30 days. The notification only says who sent it, not what it says.</li>
 <li>Notifications are delivered through the push services of Expo, Apple and Google and may contain a name, a time and which item differs from usual.</li>
 </ul>
 <p>You can turn sharing off or leave a group in the app at any time. After you leave, that group can no longer see you. When you leave your last group, the numbers, locations and alerts you shared are deleted from our server. Alerts are kept for about 30 days at most. The device record (name, age) is kept until you use Delete my data.</p>
-<h2>4. SOS</h2>
-<p>When you hold SOS and the countdown finishes, the app sends your name, your current heart rate (if available) and your location to everyone in your family groups and notifies them. For up to 1 hour afterwards the app keeps updating your location for your family in the background, until you tap "I'm OK" or the hour ends. Family members' "Got it" replies are stored so you can see them.</p>
-<p>SOS only tells your family. It does not call 911 or any emergency number for you, and it does not alert doctors or paramedics.</p>
-<p>Family can see the location only while the SOS is open, for 3 hours at most. SOS records are kept for about 30 days at most, and are also deleted when you use Delete my data or leave your last group. Even if you turned off location sharing or alerts, pressing SOS still notifies your family and sends your location.</p>
-<h2>5. Location</h2>
-<p>Location is used to show local weather (only an approximate location, about 1 km, is sent to the Open-Meteo weather service), to record workout routes, to remember where the ring last connected, to share with family when you choose to, and to send to family during SOS. Workout routes and ring locations stay on your phone.</p>
-<h2>6. Apple Health / Google Health</h2>
-<p>With your permission, the app writes steps, heart rate, blood oxygen, HRV and sleep from the ring to Health, and reads blood pressure (and blood sugar) so readings from your cuff or meter show up in ELVÉRA. This data is never used for advertising and is never sold or shared with third parties.</p>
-<h2>7. Notifications, Bluetooth and reading aloud</h2>
+<h2>4. Location</h2>
+<p>Location is used to show local weather (only an approximate location, about 1 km, is sent to the Open-Meteo weather service), to record workout routes, to remember where the ring last connected, and to share with family when you choose to. Workout routes and ring locations stay on your phone.</p>
+<h2>5. Apple Health (HealthKit) / Google Health</h2>
+<p>With your permission, the app writes steps and sleep from the ring to Health, and reads workouts you recorded with Apple Watch or other apps so they show up in ELVÉRA's workout log and calendar. This data is never used for advertising and is never sold or shared with third parties.</p>
+<h2>6. Notifications, Bluetooth and reading aloud</h2>
 <ul>
-<li>Notifications remind you about medicine, moving and bedtime, and deliver family alerts and SOS.</li>
+<li>Notifications remind you about medicine, moving and bedtime, and deliver family alerts.</li>
 <li>Bluetooth is used only to connect your ELVÉRA ring.</li>
 <li>"Read it to me" uses your phone's built-in voice; the text never leaves your phone.</li>
 </ul>
-<h2>8. What we never do</h2>
+<h2>7. What we never do</h2>
 <p>We never sell your data, never use it for advertising, and never use it to track you across other apps or websites.</p>
-<h2>9. Keeping and deleting data</h2>
-<p>You can delete everything at any time in Settings &gt; Delete my data: records, photos and settings on your phone, and on our server your family group data, shared numbers and locations, alerts and SOS records. This cannot be undone. Data already saved in Apple Health or Google Health must be deleted in that app; notifications already received stay on your family's phones.</p>
+<h2>8. Keeping and deleting data</h2>
+<p>You can delete everything at any time in Settings &gt; Delete my data: records, photos and settings on your phone, and on our server your family group data, shared numbers and locations, and alerts. This cannot be undone. Data already saved in Apple Health or Google Health must be deleted in that app; notifications already received stay on your family's phones.</p>
 <p>Deleting the app removes the data on your phone but not your family group data on our server, so please use Delete my data first.</p>
-<h2>10. Children</h2>
+<h2>9. Children</h2>
 <p>ELVÉRA is not designed for children under 13, and we do not knowingly collect data from children.</p>
-<h2>11. Health notice</h2>
-<p>ELVÉRA's numbers and suggestions are for reference only. ELVÉRA is not a medical device, does not diagnose, and does not replace a doctor. If you feel unwell or have an emergency, seek medical help or call your local emergency number right away.</p>
-<h2>12. Security</h2>
+<h2>10. Not a medical device</h2>
+<p>ELVÉRA gives everyday life reminders. Its numbers and suggestions are for reference only. ELVÉRA is not a medical device, does not diagnose, and does not replace a doctor. If you feel unwell or have an emergency, seek medical help or call your local emergency number right away.</p>
+<h2>11. Security</h2>
 <p>To prevent abuse we briefly keep a one-way code of the network address (about 1 day); it is not stored as the address itself.</p>
 <p>Data is encrypted in transit. If a security incident may affect your data, we will notify you as required by law.</p>
-<h2>13. Changes</h2>
+<h2>12. Changes</h2>
 <p>If this policy changes in an important way, we will tell you in the app or on this page.</p>
-<h2>14. Your rights</h2>
+<h2>13. Your rights</h2>
 <p>At any time you can see your data (in the app), ask us for a copy, correct it, turn sharing off (withdraw consent), delete it, and ask which service providers received it. Email <a href="mailto:support@elveraring.com">support@elveraring.com</a>; we reply free of charge within 45 days. If you disagree with our reply, write back and we will look again. We will not treat you worse for using your rights.</p>
 <p>Our service providers: Supabase (database), Expo (server and notifications), Apple and Google (notifications), Google Gemini (AI features, after you agree) and Open-Meteo (weather). They process data for the purposes above, and may do so outside your country.</p>
-<p>Health data has its own notice: elveraring.com/health-data</p>
-<h2>15. Contact</h2>
+<p>Consumer health data for Washington residents has its own notice: elveraring.com/health-data</p>
+<h2>14. Contact</h2>
 <p>For any question or request, email <a href="mailto:support@elveraring.com">support@elveraring.com</a>, or use Settings &gt; Help &amp; About &gt; Feedback in the app.</p>
 </div>
 <div class="doc" data-lang="zh" hidden>
 <h1>ELVÉRA 隱私權政策</h1>
-<p class="meta">最後更新：2026 年 12 月 1 日</p>
+<p class="meta">最後更新：2026 年 12 月 11 日</p>
 <p>ELVÉRA 重視你的隱私。這份說明告訴你，ELVÉRA App 會用到哪些資料、存在哪裡、什麼時候會離開你的手機，以及你可以怎麼刪除。</p>
 <h2>1. 存在你手機裡的資料</h2>
-<p>戒指量到的心率、血氧、心率變異、睡眠、步數、體溫，以及你自己記的血壓、血糖、心情、日記、飲食、吃藥紀錄、經期和孕期日期，以及照片，都存在你的手機裡，不會上傳到我們的伺服器（下面第 2、3、4、5 點說明的情況除外）。</p>
+<p>戒指記錄的睡眠、步數和壓力，以及你自己記的心情、日記、飲食、吃藥紀錄、經期和孕期日期，以及照片，都存在你的手機裡，不會上傳到我們的伺服器（下面第 2、3、4 點說明的情況除外）。</p>
 <h2>2. AI 功能（Google Gemini）</h2>
 <ul>
-<li>AI 小幫手：你問問題時，App 會把下列內容送到 Google 的 Gemini AI 服務產生回答：你的問題、最近最多 10 則對話、你的年齡、當天戒指數字的摘要（心率、血氧、心率變異、壓力、睡眠、步數、體溫），以及你最近記的心情和疲勞。App 不會加上你的名字，但你自己打在對話裡的內容會一起送出。對話紀錄存在你的手機裡，App 會清掉超過 7 天的對話。</li>
+<li>AI 小幫手：你問問題時，App 會把下列內容送到 Google 的 Gemini AI 服務產生回答：你的問題、最近最多 10 則對話、你的年齡、當天戒指數字的摘要（壓力、睡眠、步數），以及你最近記的心情和疲勞。App 不會加上你的名字，但你自己打在對話裡的內容會一起送出。對話紀錄存在你的手機裡，App 會清掉超過 7 天的對話。</li>
 <li>拍餐點照片：你用拍照記錄飲食時，照片會送到 Google 的 Gemini AI 服務辨識食物。我們的伺服器不會儲存照片。</li>
 </ul>
 <p>從 Apple 健康或 Google 健康讀到的資料，App 不會自動送給 AI 服務。送到 Google 的內容，會依照 Google 的條款處理。1.0.8 版起，App 會先取得你的同意才使用 AI，你可以隨時在「幫助與關於」關掉。</p>
 <h2>3. 裝置登記和家人群組</h2>
 <ul>
 <li>裝置紀錄：我們的雲端資料庫（Supabase）會存一筆裝置紀錄，包括你填的名字、年齡（有設定的話）、App 語言和推播代碼（你允許通知的話）。1.0.7 版（含）以前打開 App 時就會建立；1.0.8 版起，建立或加入家人群組時才會建立。沒有加入群組時，其他人看不到。</li>
-<li>加入家人群組後：同一個群組的家人看得到你的名字和年齡。健康分享、位置分享和通知一開始都是關閉的（2026 年 11 月 25 日以前就加入的群組，保留你原本的設定）。你自己打開以後，才會在伺服器上存這些資料，讓那個群組看到：心率、血氧、睡眠時間、步數、壓力、哪些數字跟你平常不同，以及傳給家人的提醒。體溫不會分享給家人。打開位置分享以後，會存你的位置，App 在背景時也會更新；如果有設定，也會存住家位置和安全範圍。</li>
+<li>加入家人群組後：同一個群組的家人看得到你的名字和年齡。分享今天的紀錄、位置分享和通知一開始都是關閉的（2026 年 11 月 25 日以前就加入的群組，保留你原本的設定）。你自己打開以後，才會在伺服器上存這些資料，讓那個群組看到：睡眠時間、步數、壓力、哪些數字跟你平常不同，以及傳給家人的提醒。打開位置分享以後，會存你的位置，App 在背景時也會更新；如果有設定，也會存住家位置和安全範圍。</li>
 <li>吃藥提醒：「通知家人」一開始是關閉的（以前打開過的，保留原本的設定）。打開後，超過時間還沒按「吃了」，只會傳時間給可以收到通知的家人，不會傳藥名。</li>
 <li>家人留言：你自己寫、選擇分享到某個家人群組的話，會存在伺服器上，只有那個群組的家人看得到，約 30 天後自動刪除。通知只會寫是誰傳的，不會顯示內容。</li>
 <li>通知會經過 Expo、Apple 和 Google 的推播服務傳送，內容可能包括名字、時間，以及哪一項跟平常不同。</li>
 </ul>
 <p>你可以隨時在 App 裡關閉分享，或離開群組。離開以後，那個群組的家人就看不到你；離開最後一個群組時，伺服器上你分享的數字、位置和提醒會刪除。提醒最多保留約 30 天。名字、年齡等裝置紀錄會保留到你使用「刪除我的資料」為止。</p>
-<h2>4. SOS 求救</h2>
-<p>當你按住 SOS 求救並完成倒數，App 會把你的名字、當下的心率（如果有）和你的位置，傳給你所有家人群組裡的家人，並發送通知。之後最多 1 小時內，App 會在背景持續更新你的位置給家人，直到你按「我沒事了」或滿 1 小時為止。家人按「我收到了」的回覆也會存起來給你看。</p>
-<p>SOS 只會通知你的家人，不會自動撥打 911、119 或任何緊急電話，也不會通知醫護人員。</p>
-<p>家人只在 SOS 還沒解除、且 3 小時內看得到位置。SOS 的紀錄最多保留約 30 天，使用「刪除我的資料」或離開最後一個群組時也會刪除。即使你關閉了位置分享或異常通知，按下 SOS 仍然會通知家人並傳送位置。</p>
-<h2>5. 位置</h2>
-<p>App 用位置來：顯示當地天氣（只送出大約 1 公里範圍的位置給 Open-Meteo 天氣服務）、記錄運動路線、記下戒指最後連線的地方、在你選擇時分享給家人，以及 SOS 求救時傳給家人。運動路線和戒指位置只存在你的手機裡。</p>
-<h2>6. Apple 健康／Google 健康</h2>
-<p>你同意後，App 會把戒指量到的步數、心率、血氧、心率變異和睡眠寫進「健康」，並讀取血壓（和血糖），讓血壓計或血糖機的數字出現在 ELVÉRA。這些資料不會用在廣告，也不會賣給或分享給任何第三方。</p>
-<h2>7. 通知、藍牙和朗讀</h2>
+<h2>4. 位置</h2>
+<p>App 用位置來：顯示當地天氣（只送出大約 1 公里範圍的位置給 Open-Meteo 天氣服務）、記錄運動路線、記下戒指最後連線的地方，以及在你選擇時分享給家人。運動路線和戒指位置只存在你的手機裡。</p>
+<h2>5. Apple 健康（HealthKit）／Google 健康</h2>
+<p>你同意後，App 會把戒指記錄的步數和睡眠寫進「健康」，並讀取你在 Apple Watch 或其他 App 記的運動，讓它出現在 ELVÉRA 的運動紀錄和日曆。這些資料不會用在廣告，也不會賣給或分享給任何第三方。</p>
+<h2>6. 通知、藍牙和朗讀</h2>
 <ul>
-<li>通知：用來提醒你吃藥、活動、就寢，以及家人的提醒和 SOS。</li>
+<li>通知：用來提醒你吃藥、活動、就寢，以及家人的提醒。</li>
 <li>藍牙：只用來連接你的 ELVÉRA 戒指。</li>
 <li>「念給我聽」：用手機內建的語音念出數字，文字不會傳出手機。</li>
 </ul>
-<h2>8. 我們不會做的事</h2>
+<h2>7. 我們不會做的事</h2>
 <p>我們不會把你的資料賣給任何人，不會拿來做廣告，也不會用來追蹤你在其他 App 或網站的活動。</p>
-<h2>9. 資料保存和刪除</h2>
-<p>你可以隨時在 App 的「設定 › 刪除我的資料」刪除所有資料：手機裡的紀錄、照片和設定，以及我們伺服器上你的家人群組資料、分享的數字和位置、提醒和 SOS 紀錄，都會一起刪除，而且無法復原。已經存進 Apple 健康或 Google 健康的資料，請到那個 App 裡刪除；家人手機上已經收到的通知，會留在他們的手機上。</p>
+<h2>8. 資料保存和刪除</h2>
+<p>你可以隨時在 App 的「設定 › 刪除我的資料」刪除所有資料：手機裡的紀錄、照片和設定，以及我們伺服器上你的家人群組資料、分享的數字和位置、提醒，都會一起刪除，而且無法復原。已經存進 Apple 健康或 Google 健康的資料，請到那個 App 裡刪除；家人手機上已經收到的通知，會留在他們的手機上。</p>
 <p>刪除 App 也會刪除手機裡的資料，但不會刪除伺服器上的家人群組資料，請先使用「刪除我的資料」。</p>
-<h2>10. 兒童</h2>
+<h2>9. 兒童</h2>
 <p>ELVÉRA 不是為 13 歲以下的兒童設計的，我們不會在知情的情況下收集兒童的資料。</p>
-<h2>11. 健康提醒</h2>
-<p>ELVÉRA 的數字和建議只供參考，不是醫療器材，不是醫療診斷，也不能取代醫師。身體不舒服或有緊急狀況，請立即就醫或撥打當地的緊急電話。</p>
-<h2>12. 資料安全</h2>
+<h2>10. 不是醫療器材</h2>
+<p>ELVÉRA 是日常生活提醒，數字和建議只供參考，不是醫療器材，不是醫療診斷，也不能取代醫師。身體不舒服或有緊急狀況，請立即就醫或撥打當地的緊急電話。</p>
+<h2>11. 資料安全</h2>
 <p>為了防止濫用，我們會短暫保存網路位址的單向代碼（約 1 天），不會保存位址本身。</p>
 <p>資料在傳送時都經過加密。如果發生可能影響你資料的安全事件，我們會依法律規定通知你。</p>
-<h2>13. 政策更新</h2>
+<h2>12. 政策更新</h2>
 <p>如果這份政策有重要改變，我們會在 App 裡或這個網頁上告訴你。</p>
-<h2>14. 你的權利</h2>
+<h2>13. 你的權利</h2>
 <p>你可以隨時：看你的資料（App 裡就看得到）、請我們給你一份、更正、關閉分享（撤回同意）、刪除資料，也可以問我們資料給了哪些服務商。寫信到 <a href="mailto:support@elveraring.com">support@elveraring.com</a>，我們會在 45 天內免費回覆；如果不同意我們的回覆，可以回信請我們再看一次。你行使權利，我們不會因此給你較差的服務。</p>
 <p>我們使用的服務商：Supabase（資料庫）、Expo（伺服器和通知）、Apple 和 Google（通知）、Google Gemini（你同意後的 AI 功能）、Open-Meteo（天氣）。他們只替我們處理上面寫的用途，資料可能在你所在的國家以外處理。</p>
-<p>健康資料另有一份說明：elveraring.com/health-data</p>
-<h2>15. 聯絡我們</h2>
+<p>華盛頓州的消費者健康資料另有一份說明：elveraring.com/health-data</p>
+<h2>14. 聯絡我們</h2>
 <p>有任何問題或要求，請寫信到 <a href="mailto:support@elveraring.com">support@elveraring.com</a>，或在 App 的「設定 › 幫助與關於 › 問題回饋」告訴我們。</p>
 </div>
 <div class="doc" data-lang="ja" hidden>
@@ -268,7 +260,8 @@
 <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/t2cn.js"></script>
 <script>
   // Same language memory as the shop page (localStorage "elvera.lang"). 简体中文 is converted from 繁體中文.
-  var docs = { en: 'en', 'zh-TW': 'zh', 'zh-CN': 'zh', ja: 'ja', es: 'es' };
+  // 日本語 and Español hidden 2026-12-09 (texts kept below, not offered)
+  var docs = { en: 'en', 'zh-TW': 'zh', 'zh-CN': 'zh' };
   var zhHtml = null;
   function apply(l) {
     if (!docs[l]) l = 'en';
@@ -289,7 +282,7 @@
   var saved = null;
   try { saved = localStorage.getItem('elvera.lang'); } catch (e) {}
   var nl = (navigator.language || 'en').toLowerCase();
-  var guess = nl.indexOf('zh') === 0 ? (/cn|sg|hans/.test(nl) ? 'zh-CN' : 'zh-TW') : nl.indexOf('ja') === 0 ? 'ja' : nl.indexOf('es') === 0 ? 'es' : 'en';
+  var guess = nl.indexOf('zh') === 0 ? (/cn|sg|hans/.test(nl) ? 'zh-CN' : 'zh-TW') : 'en';
   apply(saved || guess);
   document.getElementById('lang').onchange = function () { apply(this.value); };
 </script>
