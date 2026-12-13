@@ -60,30 +60,6 @@
 <li>怎麼刪除我的資料？在 App 的「設定 › 刪除我的資料」。</li>
 </ul>
 </div>
-<div class="doc" data-lang="ja" hidden>
-<h1>ELVÉRA サポート</h1>
-<p class="meta">ご質問やご意見は、メールでお気軽にどうぞ：<a href="mailto:support@elveraring.com">support@elveraring.com</a></p>
-<p>通常 2 営業日以内にお返事します。</p>
-<h2>よくある質問</h2>
-<ul>
-<li>リングがつながらない？スマホの Bluetooth がオンになっているか、リングが充電されているか、スマホの近くにあるかを確認してください。アプリの「設定」からリングを接続し直せます。</li>
-<li>数値がおかしい？リングを少しきつめにつけ、測定中は座って動かないでください。</li>
-<li>データを削除するには？アプリの「設定 › データを削除」から削除できます。</li>
-<li>SOS は 911 に電話しますか？いいえ。SOS が知らせるのはご家族だけです。緊急のときは、地域の緊急番号に直接電話してください。</li>
-</ul>
-</div>
-<div class="doc" data-lang="es" hidden>
-<h1>Soporte de ELVÉRA</h1>
-<p class="meta">¿Preguntas o ideas? Escríbenos: <a href="mailto:support@elveraring.com">support@elveraring.com</a></p>
-<p>Normalmente respondemos en 2 días hábiles.</p>
-<h2>Preguntas frecuentes</h2>
-<ul>
-<li>¿El anillo no se conecta? Comprueba que el Bluetooth esté activado y que el anillo esté cargado y cerca de tu teléfono. Puedes volver a conectar el anillo en Ajustes.</li>
-<li>¿Un número parece incorrecto? Ajusta un poco más el anillo y quédate sentado y quieto mientras mide.</li>
-<li>¿Cómo borro mis datos? En la app: Ajustes &gt; Borrar mis datos.</li>
-<li>¿SOS llama al 911? No. SOS solo avisa a tu familia. En una emergencia, llama directamente a tu número de emergencia local.</li>
-</ul>
-</div>
 </main>
 <footer><div class="bar">
   <div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/health-data/">Consumer Health Data</a><a href="/support/">Support</a></div>
@@ -93,7 +69,7 @@
 <script>
   // Same language memory as the shop page (localStorage "elvera.lang"). 简体中文 is converted from 繁體中文.
   // 日本語 and Español hidden 2026-12-09 (texts kept below, not offered)
-  var docs = { en: 'en', 'zh-TW': 'zh', 'zh-CN': 'zh' };
+  var docs = { en: 'en', 'zh-TW': 'zh' };
   var zhHtml = null;
   function apply(l) {
     if (!docs[l]) l = 'en';
@@ -114,7 +90,7 @@
   var saved = null;
   try { saved = localStorage.getItem('elvera.lang'); } catch (e) {}
   var nl = (navigator.language || 'en').toLowerCase();
-  var guess = nl.indexOf('zh') === 0 ? (/cn|sg|hans/.test(nl) ? 'zh-CN' : 'zh-TW') : 'en';
+  var guess = nl.indexOf('zh') === 0 ? 'zh-TW' : 'en';
   apply(saved || guess);
   document.getElementById('lang').onchange = function () { apply(this.value); };
 </script>
