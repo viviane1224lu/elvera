@@ -38,20 +38,20 @@
 <main>
 <div class="doc" data-lang="en">
 <h1>ELVÉRA Privacy Policy</h1>
-<p class="meta">Last updated: December 11, 2026</p>
+<p class="meta">Last updated: December 21, 2026</p>
 <p>ELVÉRA respects your privacy. This page explains what data the ELVÉRA app uses, where it is stored, when it leaves your phone, and how you can delete it.</p>
 <h2>1. Data stored on your phone</h2>
-<p>Sleep, steps and stress recorded by the ring, and the moods, journal, meals, medicine records, period and pregnancy dates and photos you add, are stored on your phone and are not uploaded to our servers (except as described in sections 2, 3 and 4).</p>
+<p>Heart rate, HRV, sleep, steps and stress recorded by the ring, and the moods, journal, meals, medicine records, period and pregnancy dates and photos you add, are stored on your phone and are not uploaded to our servers (except as described in sections 2, 3 and 4).</p>
 <h2>2. AI features (Google Gemini)</h2>
 <ul>
-<li>AI Helper: when you ask a question, the app sends the following to Google's Gemini AI service to create an answer: your question, up to 10 recent messages, your age, a summary of that day's ring numbers (stress, sleep, steps), and the mood and fatigue you most recently recorded. The app does not add your name, but anything you type in the chat is sent. Chat history is kept on your phone, and the app clears messages older than 7 days.</li>
+<li>AI Helper: when you ask a question, the app sends the following to Google's Gemini AI service to create an answer: your question, up to 10 recent messages, your age, a summary of that day's ring numbers (heart rate, HRV, stress, sleep, steps), and the mood and fatigue you most recently recorded. The app does not add your name, but anything you type in the chat is sent. Chat history is kept on your phone, and the app clears messages older than 7 days.</li>
 <li>Meal photos: when you log a meal with a photo, the photo is sent to Google's Gemini AI service to recognize the food. Our server does not store the photo.</li>
 </ul>
 <p>The app does not automatically send data read from Apple Health or Google Health to AI services. Content sent to Google is handled under Google's terms. From version 1.0.8 the app asks for your permission before using AI, and you can turn it off any time in Help &amp; About.</p>
 <h2>3. Device record and family groups</h2>
 <ul>
 <li>Device record: our cloud database (Supabase) keeps a device record with the name you entered, your age (if you set it), the app language and a push notification token (if you allow notifications). Up to version 1.0.7 it is created when you open the app; from 1.0.8 only when you create or join a family group. Nobody else can see it unless you join a group.</li>
-<li>After you join a family group: members of that group can see your name and age. Sharing your day, location sharing and alerts all start off (groups joined before November 25, 2026 keep your earlier settings). Only after you turn them on do we store the following on our server so that group can see it: sleep time, steps, stress, which numbers differ from your usual, and the alerts sent to family. If you turn on location sharing, your location is stored and also updated while the app is in the background; if set up, a home location and safe zone are stored too.</li>
+<li>After you join a family group: members of that group can see your name and age. Sharing your day, location sharing and alerts all start off (groups joined before November 25, 2026 keep your earlier settings). Only after you turn them on do we store the following on our server so that group can see it: heart rate, sleep time, steps, stress, which numbers differ from your usual, and the alerts sent to family. If you turn on location sharing, your location is stored and also updated while the app is in the background; if set up, a home location and safe zone are stored too.</li>
 <li>Medicine reminders: "tell family" starts off (if you used it before, your setting is kept). If you turn it on and do not mark a medicine as taken in time, only the time is sent to family members who can receive alerts. The name of the medicine is not sent.</li>
 <li>Family notes: words you write and choose to share with one of your family groups are stored on our server, visible only to that group, and deleted automatically after about 30 days. The notification only says who sent it, not what it says.</li>
 <li>Notifications are delivered through the push services of Expo, Apple and Google and may contain a name, a time and which item differs from usual.</li>
@@ -60,7 +60,7 @@
 <h2>4. Location</h2>
 <p>Location is used to show local weather (only an approximate location, about 1 km, is sent to the Open-Meteo weather service), to record workout routes, to remember where the ring last connected, and to share with family when you choose to. Workout routes and ring locations stay on your phone.</p>
 <h2>5. Apple Health (HealthKit) / Google Health</h2>
-<p>With your permission, the app writes steps and sleep from the ring to Health, and reads workouts you recorded with Apple Watch or other apps so they show up in ELVÉRA's workout log and calendar. This data is never used for advertising and is never sold or shared with third parties.</p>
+<p>With your permission, the app writes steps, heart rate, HRV and sleep from the ring to Health, and reads workouts you recorded with Apple Watch or other apps so they show up in ELVÉRA's workout log and calendar. This data is never used for advertising and is never sold or shared with third parties.</p>
 <h2>6. Notifications, Bluetooth and reading aloud</h2>
 <ul>
 <li>Notifications remind you about medicine, moving and bedtime, and deliver family alerts.</li>
@@ -90,20 +90,20 @@
 </div>
 <div class="doc" data-lang="zh" hidden>
 <h1>ELVÉRA 隱私權政策</h1>
-<p class="meta">最後更新：2026 年 12 月 11 日</p>
+<p class="meta">最後更新：2026 年 12 月 21 日</p>
 <p>ELVÉRA 重視你的隱私。這份說明告訴你，ELVÉRA App 會用到哪些資料、存在哪裡、什麼時候會離開你的手機，以及你可以怎麼刪除。</p>
 <h2>1. 存在你手機裡的資料</h2>
-<p>戒指記錄的睡眠、步數和壓力，以及你自己記的心情、日記、飲食、吃藥紀錄、經期和孕期日期，以及照片，都存在你的手機裡，不會上傳到我們的伺服器（下面第 2、3、4 點說明的情況除外）。</p>
+<p>戒指記錄的心率、HRV、睡眠、步數、壓力，以及你自己記的心情、日記、飲食、吃藥紀錄、經期和孕期日期，以及照片，都存在你的手機裡，不會上傳到我們的伺服器（下面第 2、3、4 點說明的情況除外）。</p>
 <h2>2. AI 功能（Google Gemini）</h2>
 <ul>
-<li>AI 小幫手：你問問題時，App 會把下列內容送到 Google 的 Gemini AI 服務產生回答：你的問題、最近最多 10 則對話、你的年齡、當天戒指數字的摘要（壓力、睡眠、步數），以及你最近記的心情和疲勞。App 不會加上你的名字，但你自己打在對話裡的內容會一起送出。對話紀錄存在你的手機裡，App 會清掉超過 7 天的對話。</li>
+<li>AI 小幫手：你問問題時，App 會把下列內容送到 Google 的 Gemini AI 服務產生回答：你的問題、最近最多 10 則對話、你的年齡、當天戒指數字的摘要（心率、HRV、壓力、睡眠、步數），以及你最近記的心情和疲勞。App 不會加上你的名字，但你自己打在對話裡的內容會一起送出。對話紀錄存在你的手機裡，App 會清掉超過 7 天的對話。</li>
 <li>拍餐點照片：你用拍照記錄飲食時，照片會送到 Google 的 Gemini AI 服務辨識食物。我們的伺服器不會儲存照片。</li>
 </ul>
 <p>從 Apple 健康或 Google 健康讀到的資料，App 不會自動送給 AI 服務。送到 Google 的內容，會依照 Google 的條款處理。1.0.8 版起，App 會先取得你的同意才使用 AI，你可以隨時在「幫助與關於」關掉。</p>
 <h2>3. 裝置登記和家人群組</h2>
 <ul>
 <li>裝置紀錄：我們的雲端資料庫（Supabase）會存一筆裝置紀錄，包括你填的名字、年齡（有設定的話）、App 語言和推播代碼（你允許通知的話）。1.0.7 版（含）以前打開 App 時就會建立；1.0.8 版起，建立或加入家人群組時才會建立。沒有加入群組時，其他人看不到。</li>
-<li>加入家人群組後：同一個群組的家人看得到你的名字和年齡。分享今天的紀錄、位置分享和通知一開始都是關閉的（2026 年 11 月 25 日以前就加入的群組，保留你原本的設定）。你自己打開以後，才會在伺服器上存這些資料，讓那個群組看到：睡眠時間、步數、壓力、哪些數字跟你平常不同，以及傳給家人的提醒。打開位置分享以後，會存你的位置，App 在背景時也會更新；如果有設定，也會存住家位置和安全範圍。</li>
+<li>加入家人群組後：同一個群組的家人看得到你的名字和年齡。分享今天的紀錄、位置分享和通知一開始都是關閉的（2026 年 11 月 25 日以前就加入的群組，保留你原本的設定）。你自己打開以後，才會在伺服器上存這些資料，讓那個群組看到：心率、睡眠時間、步數、壓力、哪些數字跟你平常不同，以及傳給家人的提醒。打開位置分享以後，會存你的位置，App 在背景時也會更新；如果有設定，也會存住家位置和安全範圍。</li>
 <li>吃藥提醒：「通知家人」一開始是關閉的（以前打開過的，保留原本的設定）。打開後，超過時間還沒按「吃了」，只會傳時間給可以收到通知的家人，不會傳藥名。</li>
 <li>家人留言：你自己寫、選擇分享到某個家人群組的話，會存在伺服器上，只有那個群組的家人看得到，約 30 天後自動刪除。通知只會寫是誰傳的，不會顯示內容。</li>
 <li>通知會經過 Expo、Apple 和 Google 的推播服務傳送，內容可能包括名字、時間，以及哪一項跟平常不同。</li>
@@ -112,7 +112,7 @@
 <h2>4. 位置</h2>
 <p>App 用位置來：顯示當地天氣（只送出大約 1 公里範圍的位置給 Open-Meteo 天氣服務）、記錄運動路線、記下戒指最後連線的地方，以及在你選擇時分享給家人。運動路線和戒指位置只存在你的手機裡。</p>
 <h2>5. Apple 健康（HealthKit）／Google 健康</h2>
-<p>你同意後，App 會把戒指記錄的步數和睡眠寫進「健康」，並讀取你在 Apple Watch 或其他 App 記的運動，讓它出現在 ELVÉRA 的運動紀錄和日曆。這些資料不會用在廣告，也不會賣給或分享給任何第三方。</p>
+<p>你同意後，App 會把戒指記錄的步數、心率、HRV 和睡眠寫進「健康」，並讀取你在 Apple Watch 或其他 App 記的運動，讓它出現在 ELVÉRA 的運動紀錄和日曆。這些資料不會用在廣告，也不會賣給或分享給任何第三方。</p>
 <h2>6. 通知、藍牙和朗讀</h2>
 <ul>
 <li>通知：用來提醒你吃藥、活動、就寢，以及家人的提醒。</li>
@@ -148,7 +148,6 @@
 <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/t2cn.js"></script>
 <script>
   // Same language memory as the shop page (localStorage "elvera.lang"). 简体中文 is converted from 繁體中文.
-  // 日本語 and Español hidden 2026-12-09 (texts kept below, not offered)
   var docs = { en: 'en', 'zh-TW': 'zh' };
   var zhHtml = null;
   function apply(l) {
