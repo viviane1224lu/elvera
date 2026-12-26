@@ -38,7 +38,7 @@
 <main>
 <div class="doc" data-lang="en">
 <h1>ELVÉRA Privacy Policy</h1>
-<p class="meta">Last updated: December 22, 2026</p>
+<p class="meta">Last updated: December 26, 2026</p>
 <p>ELVÉRA respects your privacy. This page explains what data the ELVÉRA app uses, where it is stored, when it leaves your phone, and how you can delete it.</p>
 <h2>1. Data stored on your phone</h2>
 <p>Heart rate, oxygen trend, HRV, sleep, steps and stress, and skin temperature change, recorded by the ring, and the blood pressure, blood sugar, moods, journal, meals, medicine records, period and pregnancy dates and photos you add, are stored on your phone and are not uploaded to our servers (except as described in sections 2, 3 and 4).</p>
@@ -52,6 +52,7 @@
 <ul>
 <li>Device record: our cloud database (Supabase) keeps a device record with the name you entered, your age (if you set it), the app language and a push notification token (if you allow notifications). Up to version 1.0.7 it is created when you open the app; from 1.0.8 only when you create or join a family group. Nobody else can see it unless you join a group.</li>
 <li>After you join a family group: members of that group can see your name and age. Sharing your day, location sharing and alerts all start off (groups joined before November 25, 2026 keep your earlier settings). Only after you turn them on do we store the following on our server so that group can see it: heart rate, sleep time, steps, stress, which numbers differ from your usual, and the alerts sent to family. If you turn on location sharing, your location is stored and also updated while the app is in the background; if set up, a home location and safe zone are stored too.</li>
+<li>"Share more numbers" is a separate switch. It starts off and is set for each group. Only after you turn it on do we store the following on our server so that group can see it: blood oxygen, HRV, how far your skin temperature is from your usual, and the latest blood pressure and blood sugar you wrote down (the numbers, the time, and whether the blood sugar was before or after a meal). Blood pressure and blood sugar read from Apple Health or Google Health are not shared. When it is off for all your groups, this data is deleted from our server.</li>
 <li>Medicine reminders: "tell family" starts off (if you used it before, your setting is kept). If you turn it on and do not mark a medicine as taken in time, only the time is sent to family members who can receive alerts. The name of the medicine is not sent.</li>
 <li>Family notes: words you write and choose to share with one of your family groups are stored on our server, visible only to that group, and deleted automatically after about 30 days. The notification only says who sent it, not what it says.</li>
 <li>Alert button: when you hold the Alert button on Today and the countdown finishes, the app sends your name and your location to everyone in your family groups and notifies them. For up to 1 hour afterwards the app keeps updating your location for your family in the background, until you tap "I'm OK" or the hour ends. Family members' "Got it" replies are stored so you can see them. Family can see the location only while the alert is open, for 3 hours at most. Alert records are kept for about 30 days at most, and are also deleted when you use Delete my data or leave your last group. Even if you turned off location sharing or alerts, pressing Alert still notifies your family and sends your location. It only tells the people in your family groups, and no one else.</li>
@@ -61,7 +62,7 @@
 <h2>4. Location</h2>
 <p>Location is used to show local weather (only an approximate location, about 1 km, is sent to the Open-Meteo weather service), to record workout routes, to remember where the ring last connected, and to share with family when you choose to or when you press Alert. Workout routes and ring locations stay on your phone.</p>
 <h2>5. Apple Health (HealthKit) / Google Health</h2>
-<p>With your permission, the app writes steps, heart rate, HRV and sleep from the ring to Health, and reads workouts you recorded with Apple Watch or other apps so they show up in ELVÉRA's workout log and calendar. This data is never used for advertising and is never sold or shared with third parties.</p>
+<p>With your permission, the app writes steps, heart rate, HRV and sleep from the ring to Health, and reads workouts you recorded with Apple Watch or other apps so they show up in ELVÉRA's workout log and calendar. On iPhone, after you turn on "Read weight from Apple Health", the app reads the newest weight your scale's app saved to Health. It stays on your phone and is used to estimate calories; body fat and BMI are not read. This data is never used for advertising and is never sold or shared with third parties.</p>
 <h2>6. Notifications, Bluetooth and reading aloud</h2>
 <ul>
 <li>Notifications remind you about medicine, moving and bedtime, and deliver family alerts.</li>
@@ -91,7 +92,7 @@
 </div>
 <div class="doc" data-lang="zh" hidden>
 <h1>ELVÉRA 隱私權政策</h1>
-<p class="meta">最後更新：2026 年 12 月 22 日</p>
+<p class="meta">最後更新：2026 年 12 月 26 日</p>
 <p>ELVÉRA 重視你的隱私。這份說明告訴你，ELVÉRA App 會用到哪些資料、存在哪裡、什麼時候會離開你的手機，以及你可以怎麼刪除。</p>
 <h2>1. 存在你手機裡的資料</h2>
 <p>戒指記錄的心率、血氧、HRV、睡眠、步數、壓力、皮膚溫度變化，以及你自己記的血壓、血糖、心情、日記、飲食、吃藥紀錄、經期和孕期日期，以及照片，都存在你的手機裡，不會上傳到我們的伺服器（下面第 2、3、4 點說明的情況除外）。</p>
@@ -105,6 +106,7 @@
 <ul>
 <li>裝置紀錄：我們的雲端資料庫（Supabase）會存一筆裝置紀錄，包括你填的名字、年齡（有設定的話）、App 語言和推播代碼（你允許通知的話）。1.0.7 版（含）以前打開 App 時就會建立；1.0.8 版起，建立或加入家人群組時才會建立。沒有加入群組時，其他人看不到。</li>
 <li>加入家人群組後：同一個群組的家人看得到你的名字和年齡。分享今天的紀錄、位置分享和通知一開始都是關閉的（2026 年 11 月 25 日以前就加入的群組，保留你原本的設定）。你自己打開以後，才會在伺服器上存這些資料，讓那個群組看到：心率、睡眠時間、步數、壓力、哪些數字跟你平常不同，以及傳給家人的提醒。打開位置分享以後，會存你的位置，App 在背景時也會更新；如果有設定，也會存住家位置和安全範圍。</li>
+<li>「分享更多數字」：這是另外一個開關，一開始是關閉的，每個群組分開設定。你自己打開以後，才會在伺服器上存這些資料，讓那個群組看到：血氧、HRV、皮膚溫度跟你平常的差別，還有你自己最近一次記下的血壓和血糖（只有數字、時間，和血糖是飯前還是飯後）。從 Apple 健康或 Google 健康讀到的血壓和血糖不會分享。關掉所有群組的這個開關以後，伺服器上的這些資料會刪除。</li>
 <li>吃藥提醒：「通知家人」一開始是關閉的（以前打開過的，保留原本的設定）。打開後，超過時間還沒按「吃了」，只會傳時間給可以收到通知的家人，不會傳藥名。</li>
 <li>家人留言：你自己寫、選擇分享到某個家人群組的話，會存在伺服器上，只有那個群組的家人看得到，約 30 天後自動刪除。通知只會寫是誰傳的，不會顯示內容。</li>
 <li>「通知」鍵：當你按住首頁的「通知」鍵並完成倒數，App 會把你的名字和你的位置，傳給你所有家人群組裡的家人，並發送通知。之後最多 1 小時內，App 會在背景持續更新你的位置給家人，直到你按「我沒事了」或滿 1 小時為止。家人按「我收到了」的回覆也會存起來給你看。家人只在這則通知還沒結束、且 3 小時內看得到位置。這些紀錄最多保留約 30 天，使用「刪除我的資料」或離開最後一個群組時也會刪除。即使你關閉了位置分享或異常通知，按下「通知」鍵仍然會通知家人並傳送位置。它只會通知你家人群組裡的人，不會通知其他人。</li>
@@ -114,7 +116,7 @@
 <h2>4. 位置</h2>
 <p>App 用位置來：顯示當地天氣（只送出大約 1 公里範圍的位置給 Open-Meteo 天氣服務）、記錄運動路線、記下戒指最後連線的地方，以及在你選擇時分享給家人，或在你按「通知」鍵時傳給家人。運動路線和戒指位置只存在你的手機裡。</p>
 <h2>5. Apple 健康（HealthKit）／Google 健康</h2>
-<p>你同意後，App 會把戒指記錄的步數、心率、HRV 和睡眠寫進「健康」，並讀取你在 Apple Watch 或其他 App 記的運動，讓它出現在 ELVÉRA 的運動紀錄和日曆。這些資料不會用在廣告，也不會賣給或分享給任何第三方。</p>
+<p>你同意後，App 會把戒指記錄的步數、心率、HRV 和睡眠寫進「健康」，並讀取你在 Apple Watch 或其他 App 記的運動，讓它出現在 ELVÉRA 的運動紀錄和日曆。在 iPhone 上，你打開「從 Apple 健康讀體重」後，App 會讀取體重計 App 存進「健康」的最新體重，只存在你的手機裡，用來估算大卡；不讀體脂和 BMI。這些資料不會用在廣告，也不會賣給或分享給任何第三方。</p>
 <h2>6. 通知、藍牙和朗讀</h2>
 <ul>
 <li>通知：用來提醒你吃藥、活動、就寢，以及家人的提醒。</li>
