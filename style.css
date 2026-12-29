@@ -171,3 +171,4 @@ dialog::backdrop{background:#0d241d99}
 
 /* public site before sales open */
 .soon #bagBtn,.soon #was,.soon #heroWas,.soon #heroSave{display:none}
+.tw #was,.tw #heroWas{display:none}

@@ -50,7 +50,7 @@ const KEEP = {
 };
 const GALLERY = { ...STAGES, ...FAMILY, ...DAY, ...KEEP,
   today: { name: ['Today at a glance', '今天一眼看懂'], text: ['Your whole day on one page.', '一整天放在同一頁。'], shots: [['01-today']] } };
-const shot = n => 'img/' + t('en', 'zh') + '-' + n + '.webp';
+const shot = n => ROOT + 'img/' + t('en', 'zh') + '-' + n + '.webp';
 let stage = 'everyday';
 function openGallery(key) {
   const g = GALLERY[key];
