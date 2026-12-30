@@ -8,19 +8,10 @@
 <meta property="og:description" content="A smart ring that’s easy to understand.">
 <meta property="og:image" content="https://elveraring.com/img/lifestyle-hero-ring.webp">
 <meta property="og:url" content="https://elveraring.com/">
-<script>
-(() => {
-  let pick = null;
-  try { pick = localStorage.getItem('elvera.market'); } catch (e) {}
-  const here = /\/tw\//.test(location.pathname) ? 'TW' : 'US';
-  if (here === 'US' && (pick || (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Taipei' ? 'TW' : 'US')) === 'TW') location.replace('tw/' + location.search + location.hash);
-  addEventListener('click', e => { const a = e.target.closest && e.target.closest('footer a'), h = a && a.getAttribute('href'); if (h === 'tw/' || h === '../') try { localStorage.setItem('elvera.market', h === 'tw/' ? 'TW' : 'US'); } catch (e) {} });
-})();
-</script>
 <title>ELVÉRA ONE</title>
 <meta name="description" content="ELVÉRA ONE, a smart ring for everyday life. Your day in plain words, and a little closer to your family.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=202612301844">
+<link rel="stylesheet" href="style.css?v=202612301848">
 </head>
 <body>
 <div class="nav pad"><div class="in">
@@ -128,7 +119,7 @@
 
 <footer class="pad"><div class="in">
   <div><a class="logo" href="#top">ELVÉRA</a><span class="motto" data-zh="認識自己，優雅生活。">Know yourself. Live beautifully.</span></div>
-  <div><a href="support/" data-zh="客服支援">Support</a><a href="mailto:support@elveraring.com">support@elveraring.com</a><a href="privacy/" data-zh="隱私政策">Privacy</a><a href="terms/" data-zh="使用條款">Terms</a><a href="health-data/" data-zh="消費者健康資料隱私">Consumer Health Data</a><a href="tw/" data-zh="台灣">Taiwan</a></div>
+  <div><a href="support/" data-zh="客服支援">Support</a><a href="mailto:support@elveraring.com">support@elveraring.com</a><a href="privacy/" data-zh="隱私政策">Privacy</a><a href="terms/" data-zh="使用條款">Terms</a><a href="health-data/" data-zh="消費者健康資料隱私">Consumer Health Data</a></div>
   <p data-zh="ELVÉRA 僅供日常參考，不是醫療器材。給你或家人的通知不是醫療警報，可能延遲或沒有送達。App 畫面為範例。">ELVÉRA is for everyday reference and is not a medical device. Notes to you or your family are not medical alarms and may be late or missing. App screens show sample data.</p>
 </div></footer>
 
@@ -137,9 +128,9 @@
 <dialog id="gal" aria-labelledby="galTitle"><header><h2 id="galTitle"></h2><button id="galClose" type="button">×</button></header><div class="shots" id="galShots" tabindex="0"></div></dialog>
 
 <script>window.ELVERA_SOON = true</script>
-<script src="catalog.js?v=202612301844"></script>
-<script src="shop.js?v=202612301844"></script>
-<script src="app-screens.js?v=202612301844"></script>
+<script src="catalog.js?v=202612301848"></script>
+<script src="shop.js?v=202612301848"></script>
+<script src="app-screens.js?v=202612301848"></script>
 <script>
 let plan = 1, shown = 'gold';
 const picks = [{ color: 'gold', size: 0 }, { color: 'silver', size: 0 }, { color: 'black', size: 0 }];
