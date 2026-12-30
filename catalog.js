@@ -1,5 +1,5 @@
 globalThis.CATALOG = (() => {
-  const PRICE = [0, 246, 471, 682];
+  const PRICE = globalThis.ELVERA_SOON ? [0, 275, 529, 769] : [0, 246, 471, 682];
   const REGULAR = 275;
   const FRIEND_OFF = 20, REWARD_MONTHS = 2;
   const TW = { PRICE: [0, 7800, 14800, 21600], FRIEND_OFF: 300, SHIPPING_SET: false };
