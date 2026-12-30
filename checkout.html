@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Checkout · ELVÉRA ONE</title>
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css?v=202612301856">
+</head>
+<body>
+<div class="test" data-zh="測試結帳，不會收真錢，請用假資料">Test checkout. No real money is taken. Please use made-up details.</div>
+<div class="nav pad"><div class="in"><a class="logo" href="index.html">ELVÉRA</a><button id="lang" type="button">繁體中文</button><button id="bagBtn" type="button">Bag (0)</button></div></div>
+<main class="co pad"><div class="in">
+<h1 style="font-size:clamp(38px,4.4vw,56px)" id="title" data-zh="結帳">Checkout</h1>
+<div id="empty" hidden style="margin-top:24px"><p style="margin-bottom:24px" data-zh="購物袋是空的。">Your bag is empty.</p><a class="btn" href="index.html#shop" data-zh="選購戒指">Shop the ring</a></div>
+<form id="form">
+<div>
+  <fieldset><legend data-zh="聯絡方式">Contact</legend><div class="g">
+    <label><span data-zh="電子郵件">Email</span><input id="email" type="email" autocomplete="email" required maxlength="120"></label>
+  </div></fieldset>
+  <fieldset><legend data-zh="寄送地址">Delivery</legend><div class="g">
+    <label id="regionBox"><span data-zh="寄送地區">Country or region</span><select id="region"></select></label>
+    <label id="countryBox" hidden><span data-zh="國家">Country</span><select id="country"></select></label>
+    <label class="h"><span data-zh="名字">First name</span><input id="first" autocomplete="given-name" required maxlength="60"></label>
+    <label class="h"><span data-zh="姓氏">Last name</span><input id="last" autocomplete="family-name" required maxlength="60"></label>
+    <label><span data-zh="街道地址">Street address</span><input id="street" autocomplete="address-line1" required maxlength="120"></label>
+    <label><span data-zh="公寓、樓層（選填）">Apartment or suite (optional)</span><input id="street2" autocomplete="address-line2" maxlength="60"></label>
+    <label class="t"><span data-zh="城市">City</span><input id="city" autocomplete="address-level2" required maxlength="60"></label>
+    <label class="t"><span id="stateL"></span><select id="stateUS" autocomplete="address-level1"></select><input id="state" autocomplete="address-level1" maxlength="40"></label>
+    <label class="t"><span id="zipL"></span><input id="zip" autocomplete="postal-code" maxlength="12"></label>
+    <label id="phoneBox"><span data-zh="電話（快遞聯絡用）">Phone (for the courier)</span><input id="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+  </div></fieldset>
+  <fieldset><legend data-zh="運送方式">Shipping</legend><div id="ship"></div><p class="note" id="duty" hidden data-zh="當地可能另收關稅或進口稅。">Your country may charge import duty or tax on delivery.</p></fieldset>
+  <fieldset id="payBox"><legend data-zh="付款方式">Payment</legend>
+    <label class="opt"><input type="radio" name="pay" value="card" checked><span data-zh="信用卡、Apple Pay 或 Google Pay">Card, Apple Pay or Google Pay</span></label>
+    <label class="opt"><input type="radio" name="pay" value="paypal"><span>PayPal</span></label>
+    <p class="note" id="payNote" data-zh="下一步會到 Stripe 或 PayPal 的安全頁面付款，我們看不到你的卡號。">You pay on Stripe’s or PayPal’s own secure page. We never see your card number.</p>
+  </fieldset>
+</div>
+<aside class="box">
+  <h2 data-zh="訂單內容">Your order</h2>
+  <div id="items"></div>
+  <div class="code"><label><span data-zh="推薦碼或優惠碼">Referral or promo code</span><input id="code" autocomplete="off" maxlength="30"></label><button type="button" id="apply" data-zh="套用">Apply</button></div>
+  <p class="msg" id="codeMsg" role="status"></p>
+  <dl class="sum" id="sum"></dl>
+  <button class="btn wide" id="go" style="margin-top:18px" data-zh="前往付款">Continue to payment</button>
+  <p class="msg" id="goMsg" role="alert"></p>
+  <p class="note" id="returns"></p>
+  <p class="note" data-zh="一年保固。">1-year warranty.</p>
+</aside>
+</form>
+<div class="done" id="done" hidden></div>
+</div></main>
+<footer class="pad"><div class="in"><div><a href="support/" data-zh="客服支援">Support</a><a href="mailto:support@elveraring.com">support@elveraring.com</a><a href="privacy/" data-zh="隱私政策">Privacy</a><a href="terms/" data-zh="使用條款">Terms</a></div></div></footer>
+<script>window.ELVERA_SOON = true</script>
+<script src="catalog.js?v=202612301856"></script>
+<script src="shop.js?v=202612301856"></script>
+<script>
+const FIELDS = ['email', 'first', 'last', 'street', 'street2', 'city', 'state', 'stateUS', 'zip', 'phone'];
+const DRAFT = TW ? 'elvera.test.checkout.tw' : 'elvera.test.checkout';
+const q = new URLSearchParams(location.search);
+let region = TW ? 'TW' : 'US', country = '', shipIdx = 0, off = 0, code = '', codeState = null, rate = q.has('order') ? 0 : null, taxFor = '', taxRun = 0, goErr = '', order = null, waiting = q.has('order');
+const m = c => CATALOG.money(c, region);
+if (TW) {
+  const box = id => $(id).closest('label'), word = (id, en, zh) => { const s = box(id).querySelector('span'); s.textContent = en; s.dataset.zh = zh; };
+  $('regionBox').hidden = true; box('last').hidden = true; $('last').required = false;
+  word('first', 'Full name', '收件人姓名'); $('first').autocomplete = 'name'; word('phone', 'Mobile phone', '手機號碼'); word('city', 'District', '鄉鎮市區');
+  word('street', 'Street address', '路名和門牌'); word('street2', 'Floor or room (optional)', '樓層、室（選填）');
+  $('phone').pattern = '[0-9+ \\-]{8,20}';
+  for (const id of ['first', 'phone', 'state', 'city', 'zip', 'street', 'street2']) $('regionBox').parentNode.append(box(id));
+  $('phoneBox').className = box('first').className = 'h';
+  document.querySelectorAll('#payBox .opt').forEach((l, i) => { const s = l.querySelector('span'); l.querySelector('input').value = ['twcard', 'atm'][i]; s.textContent = ['Credit card', 'Bank transfer (ATM)'][i]; s.dataset.zh = ['信用卡', 'ATM 轉帳'][i]; });
+  $('payNote').textContent = 'You pay in NT$ on ECPay’s own secure page. We never see your card number.'; $('payNote').dataset.zh = '下一步會到綠界的安全頁面，用台幣付款。我們看不到你的卡號。';
+}
+const PAYS = { card: ['Card, Apple Pay or Google Pay', '信用卡、Apple Pay 或 Google Pay'], paypal: ['PayPal', 'PayPal'], twcard: ['Credit card', '信用卡'], atm: ['Bank transfer (ATM)', 'ATM 轉帳'] };
+const line = (a, b, c) => `<div${c ? ' class="tot"' : ''}><dt>${a}</dt><dd>${b}</dd></div>`;
+const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(async r => { const d = await r.json(); if (!r.ok) throw d.error; return d; });
+function sumHTML(x, n) {
+  if (TW) return line(t('Rings', '戒指') + ' × ' + n, m(x.full)) + (x.full > x.goods ? line(t('Family price', '家庭價'), '−' + m(x.full - x.goods)) : '') + (x.off ? line(t('Code', '優惠碼'), '−' + m(x.off)) : '') +
+    line(t('Shipping', '運費'), CATALOG.TW.SHIPPING_SET ? m(x.shipping) : t('To be confirmed', '確認中')) + line(t('Tax', '稅金'), t('Included', '已含')) + line(t('Total', '總額'), m(x.total), true);
+  return line(t('Rings', '戒指') + ' × ' + n, m(x.was)) + (x.was > x.goods ? line(SOON ? t('Family price', '家庭價') : t('Special offer', '特惠折抵'), '−' + m(x.was - x.goods)) : '') +
+    (x.off ? line(t('Code', '優惠碼'), '−' + m(x.off)) : '') + line(t('Shipping', '運費'), m(x.shipping)) +
+    line(t('Sales tax', '稅金'), rate === null ? t('Enter your address', '請先填地址') : m(x.tax || 0)) +
+    (x.fee ? line(t('CA battery recycling fee', '加州電池回收費'), m(x.fee)) + (x.feePaid ? line(t('Paid by ELVÉRA', 'ELVÉRA 替你付'), '−' + m(x.feePaid)) : '') + `<p class="why">${t(...CATALOG.CBE_NOTE)}</p>` : '') + line(rate === null ? t('Total before tax', '稅前總額') : t('Total', '總額'), m(x.total), true);
+}
+const sums = () => quote(bag.length, region, shipIdx, off, rate || 0, $('stateUS').value);
+const drawSum = () => { $('sum').innerHTML = sumHTML(sums(), bag.length); };
+async function getTax(again) {
+  const a = { state: $('stateUS').value, street: $('street').value.trim(), city: $('city').value.trim(), zip: $('zip').value.trim() };
+  const key = region === 'US' && TAX_STATES.includes(a.state) ? JSON.stringify(a) : '';
+  if (key === taxFor && rate !== null && !again) return;
+  taxFor = key; const run = ++taxRun;
+  if (!key) rate = region === 'US' && !a.state ? null : 0;
+  else {
+    rate = null; drawSum();
+    if (a.street && a.city && /^\d{5}(-\d{4})?$/.test(a.zip)) {
+      let r = null; try { r = (await post('/api/tax', a)).rate; } catch {}
+      if (run !== taxRun) return;
+      rate = r;
+    }
+  }
+  drawSum();
+}
+function drawCode() {
+  const el = $('codeMsg');
+  el.textContent = codeState === 'ok' ? t('Code applied.', '已套用優惠碼。') : codeState === 'bad' ? t('That code is not valid.', '這個優惠碼無效。') : codeState === 'net' ? t('We could not check the code. Please try again.', '暫時無法確認優惠碼，請再試一次。') : SOON ? '' : t('To try it, use TEST10.', '試用請輸入 TEST10。');
+  el.classList.toggle('err', codeState === 'bad' || codeState === 'net');
+}
+const GO = {
+  cancelled: ['Payment was cancelled. Nothing was charged.', '付款已取消，沒有收款。'],
+  not_connected: ['This payment method is not connected yet. Nothing was charged.', '這個付款方式還沒接通，沒有收款。'],
+  paypal_address: ['PayPal did not accept this address. Please check it, or pay by card.', 'PayPal 不接受這個地址，請檢查一下，或改用信用卡。'],
+  bad_phone: ['Please check your phone number.', '請檢查電話號碼。'], bad_state: ['Please choose your city or county.', '請選擇縣市。'],
+  bad_email: ['Please check your email address.', '請檢查電子郵件。'], bad_zip: ['Please check the state and ZIP code.', '請檢查州和郵遞區號。'],
+  tax_changed: ['We added the sales tax for your address. Take a look at the total, then continue.', '已加上你那裡的銷售稅。看一下總額，再按一次就可以付款。'],
+  bad_code: ['That code is not valid.', '這個優惠碼無效。'],
+  own_code: ['You cannot use your own code. Please remove it or use a friend’s code.', '不能用自己的推薦碼，請刪掉，或改用朋友的。'],
+  other: ['We could not open the payment page. Nothing was charged. Please try again.', '付款頁暫時打不開，沒有收款，請再試一次。'],
+};
+function drawGo() { $('goMsg').textContent = goErr ? t(...(GO[goErr] || GO.other)) : ''; $('goMsg').classList.toggle('err', goErr !== 'cancelled' && goErr !== 'tax_changed'); }
+function drawCo() {
+  document.title = t('Checkout', '結帳') + ' · ELVÉRA ONE';
+  $('returns').textContent = t(...CATALOG.returnsOf(region));
+  $('empty').hidden = !!bag.length || waiting;
+  $('form').hidden = !bag.length || waiting;
+  $('done').hidden = !waiting;
+  $('title').hidden = waiting;
+  if (waiting) return drawDone();
+  $('region').innerHTML = Object.entries(REGIONS).filter(([k]) => TW === (k === 'TW')).map(([k, r]) => `<option value="${k}"${k === region ? ' selected' : ''}>${t(r[0], r[1])}</option>`).join('');
+  const us = region === 'US', list = REGIONS[region][3], names = new Intl.DisplayNames([lang], { type: 'region' });
+  $('countryBox').hidden = list.length < 2; $('country').required = list.length > 1;
+  $('country').innerHTML = `<option value="">${t('Choose a country', '選擇國家')}</option>` + (list.length < 2 ? '' : list.map(c => [c, names.of(c)]).sort((a, b) => a[1].localeCompare(b[1], lang)).map(([c, n]) => `<option value="${c}"${c === country ? ' selected' : ''}>${n}</option>`).join(''));
+    $('stateL').textContent = TW ? t('City or county', '縣市') : us ? t('State', '州') : t('State or region (optional)', '省或地區（選填）');
+  const st = $('stateUS').value; $('stateUS').innerHTML = `<option value="">${t('Choose', '選擇')}</option>` + (TW ? CITIES.map(([zh, en]) => `<option value="${zh}">${t(en, zh)}</option>`) : STATES.map(s => `<option>${s}</option>`)).join(''); $('stateUS').value = st;
+  $('stateUS').hidden = !us && !TW; $('stateUS').required = us || TW; $('state').hidden = us || TW;
+  $('zipL').textContent = TW ? t('Postal code (optional)', '郵遞區號（選填）') : us ? t('ZIP code', '郵遞區號') : t('Postal code (if any)', '郵遞區號（如有）'); $('zip').required = us;
+  if (us) { $('zip').pattern = '[0-9]{5}(-[0-9]{4})?'; $('zip').title = t('5-digit ZIP code', '5 位數郵遞區號'); } else if (TW) $('zip').pattern = '[0-9]{3,6}'; else { $('zip').removeAttribute('pattern'); $('zip').removeAttribute('title'); }
+  $('duty').hidden = us || TW;
+  $('ship').innerHTML = REGIONS[region][2].map((o, i) => `<label class="opt"><input type="radio" name="ship" value="${i}"${i === shipIdx ? ' checked' : ''}><span>${t(o[0], o[1])}</span><b>${TW && !CATALOG.TW.SHIPPING_SET ? t('To be confirmed', '確認中') : m(o[2] * 100)}</b></label>`).join('');
+  document.querySelectorAll('[name=ship]').forEach(r => r.onchange = () => { shipIdx = +r.value; drawSum(); });
+  $('items').innerHTML = bag.map(r => ringRow(r, null)).join('');
+  drawSum(); drawCode(); drawGo(); getTax();
+}
+function drawDone() {
+  const paid = order?.status === 'paid', H = (en, zh) => `<h1 tabindex="-1" id="ok" style="font-size:clamp(38px,4.4vw,56px)">${t(en, zh)}</h1>`;
+  const bill = order?.sum ? `<div class="box">${order.rings.map(r => ringRow(r, null)).join('')}<dl class="sum">${line(t('Order number', '訂單編號'), order.id)}${line(t('Paid with', '付款方式'), t(...PAYS[order.pay]))}${sumHTML(order.sum, order.rings.length)}</dl></div>` : '';
+  const again = `<button class="btn" type="button" id="recheck">${t('Check again', '再看一次')}</button>`;
+  $('done').innerHTML = !order ? H('Checking your payment…', '正在確認付款…')
+    : paid ? H('Thank you. Your test payment went through.', '謝謝，測試付款成功。') + `<p>${t('This was a test, so no real money was charged and no ring will be shipped. The confirmation email is not connected yet.', '這是測試，沒有收真錢，也不會寄出戒指。訂單確認信還沒接上。')}</p>${bill}
+  <div class="box"><h2>${t('Share a little care', '把關心分享出去')}</h2>
+  <p style="margin:0">${t('Your friend saves ' + usd(FRIEND_OFF) + ', and you get ' + REWARD_MONTHS + ' free months of membership. We will email you when membership starts.', '朋友折 ' + usd(FRIEND_OFF) + '，你得 ' + REWARD_MONTHS + ' 個月免費會員。會員開始後，我們會寄信通知你。')}</p>
+  <p class="note">${t(...CATALOG.rewardWhen(region))}</p>
+  <div class="share"><b id="share">${order.share}</b><button class="btn" type="button" id="copy">${t('Copy code', '複製推薦碼')}</button></div></div><a class="btn" href="index.html">${t('Back to the shop', '回到商店')}</a>`
+    : order.status === 'processing' ? H('Your payment is being processed.', '付款還在處理中。') + `<p>${t('Please do not pay again. Check back in a little while.', '請不要重複付款，過一會兒再回來看。')}</p>${bill}${again}`
+    : order.status === 'review' ? H('We received your payment and are checking it.', '已收到付款，我們正在核對。') + `<p>${t('Please do not pay again. Write to support@elveraring.com with your order number.', '請不要重複付款，請把訂單編號寄到 support@elveraring.com。')}</p>${bill}`
+    : order.status === 'open' && order.pay === 'atm' ? H('Waiting for your transfer.', '等你轉帳。') + `<p>${t('Transfer to the account number ECPay gave you. It can take a while before the payment shows here.', '請轉帳到綠界給你的那組帳號。轉完以後，要過一會兒這裡才會更新。')}</p>${bill}${again}`
+    : order.status === 'failed' || order.status === 'open' ? H('This order is not paid yet.', '這筆訂單還沒付款。') + `<p>${t('Your bag is still here, so you can go back and try again.', '購物袋還在，可以回去再試一次。')}</p><p>${again} &nbsp; <a href="checkout.html">${t('Back to checkout', '回到結帳')}</a></p>`
+    : H('We could not check this order.', '暫時查不到這筆訂單。') + `<p>${t('Please check again before paying a second time.', '再次付款前，請先再看一次。')}</p>${again}`;
+  if ($('copy')) $('copy').onclick = async () => { try { await navigator.clipboard.writeText(order.share); $('copy').textContent = t('Copied', '已複製'); } catch { getSelection().selectAllChildren($('share')); } };
+  if ($('recheck')) $('recheck').onclick = check;
+}
+async function check() {
+  order = null; drawDone();
+  try {
+    const r = await fetch(API + '/api/order?' + new URLSearchParams({ id: q.get('order'), key: q.get('key') || '' }));
+    order = r.ok ? await r.json() : { status: 'unknown' };
+  } catch { order = { status: 'unknown' }; }
+  if (['paid', 'processing', 'review'].includes(order.status) && sessionStorage.getItem(DRAFT)) { sessionStorage.removeItem(DRAFT); bag = []; saveBag(); }
+  drawDone(); scrollTo(0, 0); $('ok').focus();
+}
+$('region').onchange = e => { region = e.target.value; country = ''; shipIdx = 0; drawCo(); };
+$('country').onchange = e => { country = e.target.value; };
+['stateUS', 'street', 'city', 'zip'].forEach(f => $(f).addEventListener('change', () => getTax()));
+$('apply').onclick = async () => {
+  const c = $('code').value.trim().toUpperCase(); off = 0; code = ''; codeState = null;
+  if (c) try { off = (await post('/api/code', { code: c, region })).off; codeState = off ? 'ok' : 'bad'; code = off ? c : ''; } catch { codeState = 'net'; }
+  drawSum(); drawCode();
+};
+$('code').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('apply').click(); } };
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  if (SOON) return;
+  const v = Object.fromEntries(FIELDS.map(f => [f, $(f).value])), pay = document.querySelector('[name=pay]:checked').value;
+  const to = { ...v, state: region === 'US' || TW ? v.stateUS : v.state, country };
+  sessionStorage.setItem(DRAFT, JSON.stringify({ v, region, country, shipIdx, off, code, pay }));
+  $('go').disabled = true; $('go').textContent = t('Opening the payment page…', '正在開啟付款頁…'); goErr = ''; drawGo();
+  try {
+    const seen = rate; await getTax(rate === null); if (rate === null) throw 'other'; if (rate !== seen) throw 'tax_changed';
+    const next = await post('/api/checkout', { tax: sums().tax, fee: sums().fee, rings: bag, region, ship: shipIdx, pay, code, lang, to });
+    if (!next.form) { location.href = next.url; return; }
+    const f = document.createElement('form'); f.method = 'post'; f.action = next.url;
+    for (const [name, value] of Object.entries(next.form)) f.append(Object.assign(document.createElement('input'), { type: 'hidden', name, value }));
+    document.body.append(f); f.submit(); }
+  catch (err) { goErr = typeof err === 'string' ? err : 'other'; if (goErr === 'tax_changed') await getTax(true); ready(); }
+};
+function ready() { $('go').disabled = false; $('go').textContent = t('Continue to payment', '前往付款'); drawGo(); }
+addEventListener('pageshow', e => { if (e.persisted) { ready(); if (!waiting) drawCo(); } });
+$('bagBtn').onclick = () => { location.href = 'index.html#shop'; };
+window.onLang = drawCo;
+let old = null; try { old = JSON.parse(sessionStorage.getItem(DRAFT)); } catch {}
+if (old && !waiting && Object.hasOwn(REGIONS, old.region)) { ({ region, country, shipIdx, off, code } = old); codeState = off ? 'ok' : null; $('code').value = code; const p = document.querySelector(`[name=pay][value="${old.pay}"]`); if (p) p.checked = true; }
+if (q.has('cancelled')) { goErr = 'cancelled'; history.replaceState(null, '', 'checkout.html'); }
+if (SOON) {
+  const b = document.querySelector('.test'); b.textContent = 'Checkout opens soon. Orders cannot be placed yet.'; b.dataset.zh = '結帳即將開放，現在還不能下單。';
+  document.querySelectorAll('#form input, #form select, #form button').forEach(el => { el.disabled = true; });
+  $('go').textContent = 'Checkout opens soon'; $('go').dataset.zh = '結帳即將開放';
+  try { sessionStorage.removeItem(DRAFT); } catch {}
+}
+applyLang();
+if (old && !waiting && !SOON) { FIELDS.forEach(f => { if (old.v?.[f]) $(f).value = old.v[f]; }); getTax(); }
+if (waiting) check();
+</script>
+</body>
+</html>

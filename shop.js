@@ -41,9 +41,8 @@ function drawBag() {
     ${full > sum ? `<div><dt>${TW || SOON ? t('Family price', '家庭價') : t('Special offer', '特惠折抵')}</dt><dd>−${usd(full - sum)}</dd></div>` : ''}
     <div class="tot"><dt>${t('Subtotal', '小計')}</dt><dd>${usd(sum)}</dd></div></dl>
     <p class="note" style="margin:0 0 16px">${TW ? t('Tax is included. Shipping is being confirmed.', '已含稅，運費確認中。') : t('Shipping and tax are added at checkout.', '運費和稅金在結帳時計算。')}</p>
-    ${SOON ? `<button class="btn wide" type="button" onclick="this.nextElementSibling.hidden = false">${t('Check out', '結帳')}</button>
-    <p class="note" role="status" hidden style="margin:12px 0 0">${t('Checkout opens soon.', '結帳即將開放。')}</p></div>` : `<p class="note" style="margin:0 0 16px">${t('Have a friend’s code? Enter it at checkout and save ' + usd(FRIEND_OFF) + '.', '有朋友的推薦碼？結帳時輸入，折 ' + usd(FRIEND_OFF) + '。')}</p>
-    <a class="btn wide" href="checkout.html">${t('Check out', '結帳')}</a></div>`}`
+    ${SOON ? '' : `<p class="note" style="margin:0 0 16px">${t('Have a friend’s code? Enter it at checkout and save ' + usd(FRIEND_OFF) + '.', '有朋友的推薦碼？結帳時輸入，折 ' + usd(FRIEND_OFF) + '。')}</p>`}
+    <a class="btn wide" href="checkout.html">${t('Check out', '結帳')}</a></div>`
     : `<p>${t('Your bag is empty. Pick a color and size to start.', '購物袋是空的，先選顏色和尺寸。')}</p>`;
   box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { bag.splice(+b.dataset.rm, 1); saveBag(); });
 }
