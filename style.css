@@ -170,5 +170,5 @@ dialog::backdrop{background:#0d241d99}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:18px 0 0}.share b{font-size:28px;color:var(--green);letter-spacing:.05em}
 
 /* public site before sales open */
-.soon #bagBtn,.soon #was,.soon #heroWas,.soon #heroSave{display:none}
+.soon #was,.soon #heroWas,.soon #heroSave{display:none}
 .tw #was,.tw #heroWas{display:none}

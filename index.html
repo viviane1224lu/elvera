@@ -11,7 +11,7 @@
 <title>ELVÉRA ONE</title>
 <meta name="description" content="ELVÉRA ONE, a smart ring for everyday life. Your day in plain words, and a little closer to your family.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=202612301848">
+<link rel="stylesheet" href="style.css?v=202612301854">
 </head>
 <body>
 <div class="nav pad"><div class="in">
@@ -128,9 +128,9 @@
 <dialog id="gal" aria-labelledby="galTitle"><header><h2 id="galTitle"></h2><button id="galClose" type="button">×</button></header><div class="shots" id="galShots" tabindex="0"></div></dialog>
 
 <script>window.ELVERA_SOON = true</script>
-<script src="catalog.js?v=202612301848"></script>
-<script src="shop.js?v=202612301848"></script>
-<script src="app-screens.js?v=202612301848"></script>
+<script src="catalog.js?v=202612301854"></script>
+<script src="shop.js?v=202612301854"></script>
+<script src="app-screens.js?v=202612301854"></script>
 <script>
 let plan = 1, shown = 'gold';
 const picks = [{ color: 'gold', size: 0 }, { color: 'silver', size: 0 }, { color: 'black', size: 0 }];
@@ -164,14 +164,12 @@ function draw() {
   });
 }
 function say(en, zh, bad) { const m = $('addMsg'); m.textContent = t(en, zh); m.classList.toggle('err', !!bad); }
-if (SOON) { $('add').dataset.zh = '想買，寫信給我們'; $('add').textContent = 'Want one? Write to us'; $('addMsg').dataset.zh = '想買或有問題，寫封信給我們，我們會回覆你。'; $('addMsg').textContent = 'To buy or to ask a question, send us an email and we will write back.'; }
 $('add').onclick = () => {
-  if (SOON) { location.href = 'mailto:support@elveraring.com?subject=' + encodeURIComponent(t('I would like an ELVÉRA ONE', '我想買 ELVÉRA ONE')); return; }
   const want = picks.slice(0, plan), miss = want.findIndex(p => !p.size);
   if (miss >= 0) { say('Please choose a size for each ring.', '請為每枚戒指選擇尺寸。', true); $('s' + miss).focus(); return; }
   if (bag.length + plan > MAX_RINGS) { say('Up to 9 rings per order. Email us for more.', '每筆訂單最多 9 枚，需要更多請寫信給我們。', true); return; }
   want.forEach(p => bag.push({ color: p.color, size: p.size }));
-  saveBag(); TW ? say('Tax included.', '已含稅。') : say('Shipping and tax are added at checkout.', '運費和稅金在結帳時計算。'); dlg.showModal();
+  saveBag(); TW ? say('Tax included.', '已含稅。') : SOON ? say('Added to your bag.', '已放進購物袋。') : say('Shipping and tax are added at checkout.', '運費和稅金在結帳時計算。'); dlg.showModal();
 };
 window.onLang = () => { draw(); drawApp(); };
 applyLang();
