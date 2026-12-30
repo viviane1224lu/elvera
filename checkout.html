@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Checkout · ELVÉRA ONE</title>
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=202612301856">
+<link rel="stylesheet" href="style.css?v=202612301858">
 </head>
 <body>
 <div class="test" data-zh="測試結帳，不會收真錢，請用假資料">Test checkout. No real money is taken. Please use made-up details.</div>
@@ -54,8 +54,8 @@
 </div></main>
 <footer class="pad"><div class="in"><div><a href="support/" data-zh="客服支援">Support</a><a href="mailto:support@elveraring.com">support@elveraring.com</a><a href="privacy/" data-zh="隱私政策">Privacy</a><a href="terms/" data-zh="使用條款">Terms</a></div></div></footer>
 <script>window.ELVERA_SOON = true</script>
-<script src="catalog.js?v=202612301856"></script>
-<script src="shop.js?v=202612301856"></script>
+<script src="catalog.js?v=202612301858"></script>
+<script src="shop.js?v=202612301858"></script>
 <script>
 const FIELDS = ['email', 'first', 'last', 'street', 'street2', 'city', 'state', 'stateUS', 'zip', 'phone'];
 const DRAFT = TW ? 'elvera.test.checkout.tw' : 'elvera.test.checkout';
@@ -202,9 +202,9 @@ let old = null; try { old = JSON.parse(sessionStorage.getItem(DRAFT)); } catch {
 if (old && !waiting && Object.hasOwn(REGIONS, old.region)) { ({ region, country, shipIdx, off, code } = old); codeState = off ? 'ok' : null; $('code').value = code; const p = document.querySelector(`[name=pay][value="${old.pay}"]`); if (p) p.checked = true; }
 if (q.has('cancelled')) { goErr = 'cancelled'; history.replaceState(null, '', 'checkout.html'); }
 if (SOON) {
-  const b = document.querySelector('.test'); b.textContent = 'Checkout opens soon. Orders cannot be placed yet.'; b.dataset.zh = '結帳即將開放，現在還不能下單。';
+  const b = document.querySelector('.test'); b.textContent = 'We are updating our website. Orders are not available right now.'; b.dataset.zh = '網頁更新中，暫時無法下單。';
   document.querySelectorAll('#form input, #form select, #form button').forEach(el => { el.disabled = true; });
-  $('go').textContent = 'Checkout opens soon'; $('go').dataset.zh = '結帳即將開放';
+  $('go').textContent = 'Not available right now'; $('go').dataset.zh = '暫時無法下單';
   try { sessionStorage.removeItem(DRAFT); } catch {}
 }
 applyLang();
